@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الغرفة 417</title>
+  <style>
+    :root{
+      --bg:#07080c;
+      --panel:rgba(14,17,25,.72);
+      --panel2:rgba(24,28,40,.80);
+      --line:#2a3145;
+      --text:#e9ecf4;
+      --muted:#aab2c7;
+      --accent:#7fd6ff;
+      --accent2:#b48cff;
+      --danger:#ff6e7f;
+      --success:#8dffb0;
+      --warning:#ffd37a;
+      --shadow:0 18px 50px rgba(0,0,0,.45);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(82,104,160,.20), transparent 35%),
+        radial-gradient(circle at bottom, rgba(129,89,174,.16), transparent 32%),
+        linear-gradient(180deg, #07080c, #090b12 45%, #05060a);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background:
+        linear-gradient(rgba(255,255,255,.03), rgba(255,255,255,0) 3px),
+        linear-gradient(90deg, rgba(255,255,255,.02), rgba(255,255,255,0) 1px);
+      background-size:100% 4px, 3px 100%;
+      mix-blend-mode:screen;
+      opacity:.18;
+    }
+    body::after{
+      content:"";
+      position:fixed; inset:0;
+      pointer-events:none;
+      background:radial-gradient(circle at center, transparent 55%, rgba(0,0,0,.35));
+    }
+    .wrap{
+      max-width:1300px;
+      margin:0 auto;
+      padding:18px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:10px 14px;
+      background:linear-gradient(180deg, rgba(16,19,28,.9), rgba(8,10,16,.72));
+      border:1px solid rgba(125,145,190,.18);
+      border-radius:18px;
+      box-shadow:var(--shadow);
+      position:sticky;
+      top:12px;
+      z-index:10;
+      backdrop-filter: blur(10px);
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:0;
+    }
+    .sigil{
+      width:44px;height:44px;border-radius:14px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 30%),
+        linear-gradient(135deg, rgba(127,214,255,.95), rgba(180,140,255,.95));
+      box-shadow:0 0 0 1px rgba(255,255,255,.12), 0 0 28px rgba(127,214,255,.20);
+      position:relative;
+      overflow:hidden;
+    }
+    .sigil::before{
+      content:"";
+      position:absolute; inset:11px 16px;
+      border:2px solid rgba(255,255,255,.70);
+      transform:skewY(-8deg);
+      border-radius:4px;
+      opacity:.75;
+    }
+    .brand h1{
+      margin:0;
+      font-size:1.1rem;
+      letter-spacing:.5px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      color:var(--muted);
+      font-size:.86rem;
+    }
+    .top-actions{
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    button, .chip{
+      border:1px solid rgba(160,180,225,.18);
+      background:linear-gradient(180deg, rgba(35,42,58,.98), rgba(16,18,28,.95));
+      color:var(--text);
+      border-radius:14px;
+      padding:10px 14px;
+      cursor:pointer;
+      transition:.18s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,.22);
+      font-family:inherit;
+    }
+    button:hover{transform:translateY(-1px); border-color:rgba(127,214,255,.44)}
+    button:active{transform:translateY(1px) scale(.99)}
+    button.primary{
+      background:linear-gradient(180deg, rgba(55,103,143,.98), rgba(28,42,68,.98));
+      border-color:rgba(127,214,255,.55);
+    }
+    button.danger{
+      background:linear-gradient(180deg, rgba(90,28,45,.98), rgba(45,14,24,.98));
+      border-color:rgba(255,110,127,.35);
+    }
+    button.ghost{
+      background:rgba(22,24,34,.56);
+    }
+    .hero{
+      margin:16px 0;
+      padding:22px;
+      border-radius:var(--radius);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(127,214,255,.12), transparent 28%),
+        radial-gradient(circle at 80% 20%, rgba(180,140,255,.12), transparent 26%),
+        linear-gradient(180deg, rgba(18,21,31,.95), rgba(10,12,18,.88));
+      border:1px solid rgba(140,160,210,.16);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-20% -10%;
+      background:linear-gradient(120deg, transparent 35%, rgba(255,255,255,.08), transparent 65%);
+      transform:translateX(-30%);
+      animation:shine 9s linear infinite;
+    }
+    @keyframes shine{
+      0%{transform:translateX(-50%)}
+      100%{transform:translateX(70%)}
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.4fr .9fr;
+      gap:18px;
+      position:relative;
+      z-index:1;
+    }
+    .card{
+      background:var(--panel);
+      border:1px solid rgba(140,160,210,.16);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .story{
+      padding:20px;
+      min-height:230px;
+      position:relative;
+      overflow:hidden;
+    }
+    .story h2{
+      margin:0 0 8px;
+      font-size:1.35rem;
+    }
+    .sub{
+      color:var(--muted);
+      margin:0 0 18px;
+      line-height:1.7;
+    }
+    .type{
+      min-height:130px;
+      line-height:1.9;
+      font-size:1.03rem;
+      color:#eef3ff;
+      white-space:pre-wrap;
+    }
+    .meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:16px;
+    }
+    .chip{
+      padding:8px 11px;
+      color:#dfe6f7;
+      font-size:.86rem;
+    }
+    .status{
+      padding:18px;
+      display:grid;
+      gap:12px;
+      align-content:start;
+    }
+    .status .box{
+      background:linear-gradient(180deg, rgba(20,24,35,.92), rgba(12,14,22,.88));
+      border:1px solid rgba(140,160,210,.14);
+      border-radius:18px;
+      padding:14px;
+    }
+    .label{color:var(--muted);font-size:.82rem;margin-bottom:6px}
+    .value{font-size:1.05rem;line-height:1.55}
+    .main{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      margin-top:16px;
+      align-items:start;
+    }
+    .panel{
+      padding:16px;
+    }
+    .panel h3{
+      margin:0 0 12px;
+      font-size:1.05rem;
+    }
+    .locations, .suspects, .clues{
+      display:grid;
+      gap:10px;
+    }
+    .location-btn, .suspect-btn, .clue-btn{
+      text-align:right;
+      width:100%;
+      padding:13px 14px;
+      background:linear-gradient(180deg, rgba(31,36,50,.95), rgba(16,18,28,.95));
+    }
+    .location-btn small, .suspect-btn small{
+      display:block;
+      color:var(--muted);
+      margin-top:4px;
+      line-height:1.5;
+    }
+    .layout-two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+    .content-box{
+      min-height:240px;
+      background:rgba(10,12,18,.6);
+      border:1px dashed rgba(140,160,210,.2);
+      border-radius:18px;
+      padding:14px;
+      line-height:1.8;
+    }
+    .content-box p{margin:0 0 10px}
+    .content-box ul{margin:10px 0;padding-right:18px}
+    .content-box li{margin:6px 0}
+    .tabs{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-bottom:12px;
+    }
+    .tab{
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:.9rem;
+    }
+    .tab.active{
+      border-color:rgba(127,214,255,.55);
+      box-shadow:0 0 0 1px rgba(127,214,255,.2) inset;
+    }
+    .log{
+      max-height:280px;
+      overflow:auto;
+      padding-left:4px;
+      display:grid;
+      gap:10px;
+    }
+    .log-entry{
+      background:rgba(18,21,31,.75);
+      border:1px solid rgba(140,160,210,.14);
+      padding:12px;
+      border-radius:16px;
+      line-height:1.8;
+    }
+    .mini{
+      color:var(--muted);
+      font-size:.83rem;
+      margin-top:6px;
+    }
+    .footer-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:12px;
+    }
+    .fade-in{
+      animation:fade .35s ease both;
+    }
+    @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+    .shake{
+      animation:shake .35s linear 1;
+    }
+    @keyframes shake{
+      0%,100%{transform:translateX(0)}
+      20%{transform:translateX(-3px)}
+      40%{transform:translateX(3px)}
+      60%{transform:translateX(-2px)}
+      80%{transform:translateX(2px)}
+    }
+    .flash{
+      position:fixed;
+      inset:0;
+      background:rgba(255,255,255,.12);
+      opacity:0;
+      pointer-events:none;
+      z-index:20;
+    }
+    .flash.on{animation:flash .35s ease}
+    @keyframes flash{
+      0%{opacity:0}
+      20%{opacity:.8}
+      100%{opacity:0}
+    }
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,.6);
+      backdrop-filter:blur(6px);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:30;
+    }
+    .modal-backdrop.show{display:flex}
+    .modal{
+      width:min(780px, 100%);
+      background:linear-gradient(180deg, rgba(19,22,31,.98), rgba(10,12,17,.98));
+      border:1px solid rgba(140,160,210,.18);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .modal header{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(140,160,210,.12);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .modal h3{margin:0;font-size:1.05rem}
+    .modal .body{padding:18px}
+    .modal .two{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+    .badge{
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:999px;
+      font-size:.8rem;
+      margin-inline-start:6px;
+      background:rgba(127,214,255,.12);
+      border:1px solid rgba(127,214,255,.18);
+      color:#d7f5ff;
+    }
+    .danger-badge{
+      background:rgba(255,110,127,.12);
+      border-color:rgba(255,110,127,.2);
+      color:#ffd4da;
+    }
+    .good-badge{
+      background:rgba(141,255,176,.12);
+      border-color:rgba(141,255,176,.2);
+      color:#d6ffe2;
+    }
+    .deduction-grid{
+      display:grid;
+      gap:10px;
+    }
+    .deduction-item{
+      border:1px solid rgba(140,160,210,.14);
+      background:rgba(16,18,26,.72);
+      border-radius:16px;
+      padding:12px;
+      cursor:pointer;
+    }
+    .deduction-item:hover{border-color:rgba(127,214,255,.35)}
+    .deduction-item.active{border-color:rgba(127,214,255,.65)}
+    .small-note{color:var(--muted);font-size:.86rem;line-height:1.65}
+    .hidden{display:none !important}
+    .ending{
+      text-align:center;
+      padding:32px 18px;
+      line-height:2;
+    }
+    .ending h2{font-size:1.8rem;margin:0 0 10px}
+    .ending .big{
+      font-size:1.07rem;
+      max-width:760px;
+      margin:0 auto 18px;
+      color:#eff3ff;
+    }
+    .ending .final{
+      color:var(--warning);
+      font-size:1.1rem;
+      margin-top:14px;
+    }
+    @media (max-width: 960px){
+      .hero-grid, .main, .layout-two, .modal .two{grid-template-columns:1fr}
+      .topbar{position:static}
+    }
+    @media (max-width: 600px){
+      .wrap{padding:10px}
+      .hero, .panel, .story{padding:14px}
+      .topbar{padding:10px}
+      .brand h1{font-size:1rem}
+      .brand p{font-size:.78rem}
+      button{width:100%}
+      .top-actions{width:100%}
+      .top-actions button{flex:1 1 100%}
+    }
+  </style>
+</head>
+<body>
+<div class="flash" id="flash"></div>
+
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">
+      <div class="sigil"></div>
+      <div>
+        <h1>الغرفة 417</h1>
+        <p>تحقيق عربي مظلم — أدلة، استجواب، ونهاية مفتوحة</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="ghost" onclick="openNotebook()">دفتر التحقيق</button>
+      <button class="ghost" onclick="openTimeline()">الخط الزمني</button>
+      <button class="primary" onclick="toggleSound()"><span id="soundLabel">الصوت: متوقف</span></button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="card story">
+        <h2>فندق الغروب — الليلة التي انكسر فيها الصمت</h2>
+        <p class="sub">تم العثور على رجل أعمال مقتولًا داخل الغرفة 417. الباب كان مقفلًا من الداخل، والكاميرات تعطلت 17 دقيقة فقط. الجميع يكذب أو يخفي شيئًا.</p>
+        <div class="type" id="typebox"></div>
+        <div class="meta">
+          <span class="chip">التحقيق: مفتوح</span>
+          <span class="chip">عدد الأدلة: <b id="clueCount">0</b></span>
+          <span class="chip">الاشتباه العام: <b id="suspicion">مرتفع</b></span>
+        </div>
+        <div class="footer-actions">
+          <button class="primary" onclick="nextScene()">متابعة التحقيق</button>
+          <button onclick="quickCase()">ملخص القضية</button>
+        </div>
+      </div>
+      <div class="card status">
+        <div class="box">
+          <div class="label">المكان الحالي</div>
+          <div class="value" id="currentPlace">غرفة الفريق</div>
+        </div>
+        <div class="box">
+          <div class="label">آخر ملاحظة</div>
+          <div class="value" id="latestNote">القضية بدأت الآن.</div>
+        </div>
+        <div class="box">
+          <div class="label">الحالة</div>
+          <div class="value" id="caseState">ابحث عن الأدلة، ثم استجوب المشتبه بهم.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="main">
+    <div class="card panel">
+      <h3>الأماكن</h3>
+      <div class="locations" id="locations"></div>
+    </div>
+
+    <div class="card panel">
+      <div class="tabs">
+        <button class="tab active" id="tabScene" onclick="showTab('scene')">المشهد</button>
+        <button class="tab" id="tabSuspects" onclick="showTab('suspects')">المشتبه بهم</button>
+        <button class="tab" id="tabClues" onclick="showTab('clues')">الأدلة</button>
+        <button class="tab" id="tabDeduction" onclick="showTab('deduction')">الاستنتاج</button>
+      </div>
+
+      <div id="scenePanel">
+        <div class="content-box" id="sceneBox"></div>
+      </div>
+
+      <div id="suspectPanel" class="hidden">
+        <div class="suspects" id="suspects"></div>
+        <div class="content-box" id="suspectBox" style="margin-top:12px">
+          اختر مشتبهًا لفتح ملفه واستجوابه.
+        </div>
+      </div>
+
+      <div id="cluesPanel" class="hidden">
+        <div class="clues" id="clues"></div>
+        <div class="content-box" id="clueBox" style="margin-top:12px">
+          كل دليل هنا يفتح احتمالًا جديدًا.
+        </div>
+      </div>
+
+      <div id="deductionPanel" class="hidden">
+        <div class="content-box">
+          <p>اختر الاستنتاج الأقرب للحقيقة. الاختيار لن يكشف كل شيء، لكنه سيحدد النهاية.</p>
+          <div class="deduction-grid" id="deductions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <header>
+      <h3 id="modalTitle">دفتر التحقيق</h3>
+      <button class="ghost" onclick="closeModal()">إغلاق</button>
+    </header>
+    <div class="body" id="modalBody"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="endingBackdrop">
+  <div class="modal">
+    <div class="ending" id="endingBody"></div>
+  </div>
+</div>
+
+<script>
+const game = {
+  soundOn: false,
+  sceneIndex: 0,
+  currentTab: "scene",
+  selectedSuspect: null,
+  selectedClue: null,
+  clueIds: [],
+  openedEvidence: {},
+  deductionsChoice: null,
+  log: [],
+  caseLocked: false,
+  scenes: [
+    {
+      title: "غرفة الفريق",
+      text: "تفتح ملفات القضية على طاولة معدنية باردة. صور الغرفة 417 لا تظهر دمًا كثيرًا، بل ترتيبًا مقصودًا. هناك شيء في هذه الجريمة لا يصرخ... بل يهمس."
+    },
+    {
+      title: "الممر المؤدي إلى 417",
+      text: "الممر ضيق، الإضاءة فيه تهتز بين حين وآخر. الموظفون يبدون مرتبكين، وبعضهم يتجنب النظر إلى باب الغرفة المقفول بالشريط الأصفر."
+    },
+    {
+      title: "اللحظة الأولى",
+      text: "الضحية: رجل أعمال يُدعى 'سالم الفجر'. ثروته، علاقاته، وصفقاته المظلمة تجعل الجميع محتملين. لا أحد يتحدث بثبات كامل."
+    },
+    {
+      title: "المسار المفتوح",
+      text: "كلما تقدمت، انقسمت الحقيقة إلى طبقات. ما يبدو جريمة قتل قد يخفي ابتزازًا، تعاونًا قديمًا، أو فخًا أوسع من الفندق نفسه."
+    }
+  ],
+  locations: [
+    {id:"room", name:"الغرفة 417", desc:"المشهد الأصلي: الباب، الطاولة، النافذة، والهاتف.", clue:"داخل الغرفة وجدت كأسًا لم يُشرب منه كثيرًا، وبصمة على حافة المصباح."},
+    {id:"reception", name:"الاستقبال", desc:"سجل الدخول، المفاتيح، وموظفة تتوتر بسرعة.", clue:"اسم الضحية حُجز تحت آخر حرف مختلف عن اسمه الحقيقي."},
+    {id:"cctv", name:"غرفة المراقبة", desc:"شاشات صامتة، وفجوة زمنية دقيقة.", clue:"الانقطاع استمر 17 دقيقة تمامًا. شخص ما عرف الوقت مسبقًا."},
+    {id:"roof", name:"سطح الفندق", desc:"هواء بارد وآثار خطوات متقطعة.", clue:"عثرت على قطعة قماش سوداء عالقة قرب الحافة."},
+    {id:"service", name:"غرفة الخدم", desc:"أدراج غير مرتبة، ومفاتيح احتياطية ناقصة.", clue:"علبة دواء مسكن اختفت منها حبة واحدة فقط."},
+    {id:"garage", name:"موقف السيارات", desc:"آخر من غادر؟ أو آخر من انتظر؟", clue:"أثر سيارة غادر بعد دقيقة من توقف الكاميرات."},
+    {id:"suite", name:"جناح الزوجة", desc:"هدوء مبالغ فيه، وعطر يطغى على كل شيء.", clue:"رسالة ممزقة عن المال والغياب، لم تُنهَ كتابتها."},
+    {id:"manager", name:"مكتب المدير", desc:"مستندات، عقود، وضغط لا ينتهي.", clue:"دفعة مالية مستعجلة وصلت قبل الجريمة بساعات."}
+  ],
+  suspects: [
+    {
+      id:"wife",
+      name:"ليلى",
+      role:"الزوجة",
+      tone:"باردة، متماسكة أكثر مما ينبغي.",
+      motive:"الخلافات المالية والشك في الخيانة.",
+      secret:"كانت تعرف موعدًا لم يطلع عليه أحد.",
+      truth:"لم تكن في الغرفة 417 وقت الجريمة، لكنها أخفت اتصالًا مهمًا.",
+      questions:[
+        {q:"أين كنتِ أثناء الانقطاع؟", a:"في الجناح. لا أحد شاهدني أخرج.", hint:"ردها لا يثبت شيئًا."},
+        {q:"لماذا أخفيتِ اتصالًا سابقًا مع الضحية؟", a:"لأنه طلب ألا يعرف أحد.", hint:"تعترف بنصف الحقيقة فقط."},
+        {q:"هل كنتِ تعرفين أن الباب سيغلق من الداخل؟", a:"هذا اتهام سخيف.", hint:"غضبها سريع جدًا."}
+      ]
+    },
+    {
+      id:"partner",
+      name:"سامر",
+      role:"الشريك التجاري",
+      tone:"مبتسم لكن عيناه لا تبتسمان.",
+      motive:"صفقة فاسدة قد تنهار بموته.",
+      secret:"كان ينتظر توقيعًا نهائيًا على عقد خطير.",
+      truth:"يملك دافعًا قويًا، لكن سجلات الفندق تضعه بعيدًا للحظة الحاسمة.",
+      questions:[
+        {q:"هل كنت تهدد الضحية؟", a:"كنت أضغط عليه فقط، هذا لا يعني قتله.", hint:"يعترف بالضغط."},
+        {q:"لماذا اختفى تحويل مالي قبل الجريمة؟", a:"أعمال، لا شأن لك.", hint:"يجنّب الإجابة."},
+        {q:"من يعرف كلمة المرور الخاصة بهاتفه؟", a:"أنا؟ وربما زوجته.", hint:"يترك الباب مفتوحًا عمدًا."}
+      ]
+    },
+    {
+      id:"manager",
+      name:"نادر",
+      role:"مدير الفندق",
+      tone:"متوتر، يراجع الأوراق أكثر من النظر إليك.",
+      motive:"يخشى فضيحة قد تدمر الفندق.",
+      secret:"أمر بإيقاف المراقبة من قسم التقنيات دون تسجيل.",
+      truth:"خفيته ترتيبي لا جنائي، لكنه ساعد في تضليل التوقيت.",
+      questions:[
+        {q:"من أوقف الكاميرات؟", a:"عطل تقني... أظن ذلك.", hint:"حاول تلميع الكذب."},
+        {q:"لماذا يوجد مفتاح احتياطي مفقود؟", a:"الإجراءات الأمنية في الفندق معقدة.", hint:"يراوغ."},
+        {q:"هل تلقّيت أمرًا من الخارج؟", a:"لا تعليق.", hint:"يرفض بوضوح."}
+      ]
+    },
+    {
+      id:"worker",
+      name:"حسن",
+      role:"موظف الصيانة",
+      tone:"صامت، يجيب ببطء، ويداه ترتجفان أحيانًا.",
+      motive:"ديون قديمة، وابتزاز خفي.",
+      secret:"كان يحمل مفتاحًا احتياطيًا لإصلاح المقفل الإلكتروني.",
+      truth:"دخل الممر قبل الجريمة بدقائق، لكن ليس بالضرورة إلى الغرفة.",
+      questions:[
+        {q:"لماذا كنت قرب الغرفة؟", a:"طُلب مني إصلاح شيء في الباب.", hint:"هذا يفسر وجوده."},
+        {q:"هل رأيت أحدًا يهرب؟", a:"سمعت خطوات فقط.", hint:"شاهد ناقص."},
+        {q:"من أعطاك الطلب؟", a:"رسالة داخلية بلا اسم.", hint:"الرسالة نفسها قد تكون فخًا."}
+      ]
+    },
+    {
+      id:"friend",
+      name:"مروان",
+      role:"صديق قديم",
+      tone:"هادئ بشكل مزعج، وكأنه يعرف أكثر مما يقول.",
+      motive:"عداوة قديمة مع الضحية وانقطاع سنوات.",
+      secret:"كان مع الضحية قبل أيام في لقاء لم يُبلّغ عنه.",
+      truth:"أقرب إلى شاهد رئيسي منه إلى قاتل، لكنه يخفي سبب عودته الآن.",
+      questions:[
+        {q:"لماذا عدت بعد كل هذه السنوات؟", a:"لأفهم ما حدث... ولأمنع شيئًا أسوأ.", hint:"جوابه يحمل خوفًا حقيقيًا."},
+        {q:"هل التقيت بالضحية مؤخرًا؟", a:"نعم، لكن اللقاء لم يكن كما تظن.", hint:"يتكلم بصدقٍ ناقص."},
+        {q:"هل تعرف من كان يراقبه؟", a:"هناك أسماء أكبر من الفندق.", hint:"يرمي بالاشتباه بعيدًا."}
+      ]
+    }
+  ],
+  clues: [
+    {id:"c1", title:"ساعة متوقفة", short:"ساعة الضحية توقفت عند 22:17.", long:"الساعة توقفت عند 22:17، وهي نفس فترة انقطاع الكاميرات تقريبًا. يبدو ذلك متعمّدًا، لا صدفة."},
+    {id:"c2", title:"رسالة ممزقة", short:"ورقة تحمل عبارة عن صفقة ولم تكتمل.", long:"الرسالة تقول: 'إذا ظهرت الأرقام، فكل شيء سينتهي...' ثم تنقطع. المرسل مجهول."},
+    {id:"c3", title:"بصمة على المصباح", short:"بصمة جزئية لا تطابق السجل.", long:"البصمة ليست كاملة، لكنها توحي بأن أحدهم لمس المصباح بعد الجريمة أو قبلها بقليل."},
+    {id:"c4", title:"سجل الاستقبال", short:"الاسم المسجل ليس الاسم الحقيقي للضحية.", long:"في السجل، حجز الضحية باسم مختلف قليلًا. من دخل الفندق لم يرد أن يُعثر عليه بسهولة."},
+    {id:"c5", title:"انقطاع 17 دقيقة", short:"التوقيت يبدو مقصودًا.", long:"الانقطاع لم يكن عشوائيًا. شخص ما استفاد من نافذة زمنية قصيرة جدًا لتحريك الجريمة."},
+    {id:"c6", title:"قطعة قماش سوداء", short:"قطعة ممزقة من زي أو معطف.", long:"القماش الرقيق ليس من ملابس الضحية. قد يكون من شخص مرّ قرب السطح أو الممر الليلي."},
+    {id:"c7", title:"مفتاح احتياطي", short:"واحد من المفاتيح الاحتياطية مفقود.", long:"المفتاح لا يفتح الباب وحده، لكنه يختصر خطوات كثيرة. اختفاؤه أهم من وجوده."},
+    {id:"c8", title:"دواء مسكن", short:"علبة دواء ناقصة حبة واحدة.", long:"الدواء ليس قاتلًا بحد ذاته، لكنه قد يخفف الألم أو يفسر تراجعًا مفاجئًا في الوعي."},
+    {id:"c9", title:"تحويل مالي", short:"دفعة مالية قبل الجريمة بساعات.", long:"التحويل مرّ على حساب مرتبط باسم شركة وسيطة. المال هنا لا يبدو زينة في القصة، بل مفتاحًا."},
+    {id:"c10", title:"مكالمة متأخرة", short:"مكالمة أغلقت قبل الرد.", long:"المكالمة جاءت من رقم غير محفوظ. الضحية تلقاها ثم أغلق الهاتف فورًا."},
+    {id:"c11", title:"آثار أقدام رطبة", short:"أثر واحد غير مكتمل قرب السطح.", long:"الأثر يدل على شخص صعد ثم نزل بسرعة. لا يثبت القتل، لكنه يثبت الحركة."},
+    {id:"c12", title:"خيط أزرق", short:"خيط من قماش زرقاء باهتة.", long:"الخيط قد يكون من قميص عامل أو من حقيبة. هذا النوع من الأدلة يربك أكثر مما يجيب."}
+  ],
+  deductions: [
+    {id:"d1", title:"الزوجة متورطة لكن ليست القاتلة المباشرة", text:"تملك السر والدافع، لكنها ليست وحدها. قد تكون جزءًا من إخفاء أوسع."},
+    {id:"d2", title:"الشريك التجاري كان الهدف الحقيقي", text:"الضحية ربما دخل في لعبة ضغط مالي أكبر من الفندق نفسه."},
+    {id:"d3", title:"المدير غطى على شيء أخطر", text:"التلاعب في وقت الكاميرات يبدو غطاءً، لا تنفيذًا."},
+    {id:"d4", title:"الصيانة فتحت الطريق دون قصد", text:"موظف الصيانة كان أداة في الترتيب، أو شاهداً غير مفهوم."}
+  ]
+};
+
+const state = {
+  sceneIndex: 0,
+  currentLocation: null,
+  currentTab: "scene",
+  selectedSuspect: null,
+  selectedClue: null,
+  clueIds: [],
+  notes: [],
+  openedEvidence: {},
+  deductionsChoice: null,
+  soundOn: false,
+  caseSolved: false,
+};
+
+const el = id => document.getElementById(id);
+
+function saveGame(){
+  localStorage.setItem("gh417_state", JSON.stringify({
+    sceneIndex: state.sceneIndex,
+    clueIds: state.clueIds,
+    notes: state.notes,
+    openedEvidence: state.openedEvidence,
+    deductionsChoice: state.deductionsChoice,
+    caseSolved: state.caseSolved
+  }));
+}
+
+function loadGame(){
+  const raw = localStorage.getItem("gh417_state");
+  if(!raw) return;
+  try{
+    const s = JSON.parse(raw);
+    state.sceneIndex = s.sceneIndex ?? 0;
+    state.clueIds = s.clueIds ?? [];
+    state.notes = s.notes ?? [];
+    state.openedEvidence = s.openedEvidence ?? {};
+    state.deductionsChoice = s.deductionsChoice ?? null;
+    state.caseSolved = s.caseSolved ?? false;
+  }catch(e){}
+}
+
+function addNote(title, text, kind="info"){
+  const entry = {title, text, kind, time: new Date().toLocaleTimeString("ar-DZ",{hour:"2-digit",minute:"2-digit"})};
+  state.notes.unshift(entry);
+  if(state.notes.length > 20) state.notes.pop();
+  el("latestNote").textContent = title;
+  renderNotebook();
+  saveGame();
+}
+
+function typeText(target, text, speed=18){
+  target.textContent = "";
+  let i=0;
+  const timer = setInterval(() => {
+    target.textContent += text[i];
+    i++;
+    if(i >= text.length){
+      clearInterval(timer);
+    }
+  }, speed);
+}
+
+function showFlash(){
+  const f = el("flash");
+  f.classList.add("on");
+  setTimeout(()=>f.classList.remove("on"), 360);
+}
+
+function systemMessage(title, text){
+  document.body.classList.remove("shake");
+  void document.body.offsetWidth;
+  document.body.classList.add("shake");
+  el("sceneBox").innerHTML = `<p><b>${title}</b></p><p>${text}</p>`;
+  addNote(title, text);
+  showFlash();
+}
+
+function renderTop(){
+  el("clueCount").textContent = state.clueIds.length;
+  el("suspicion").textContent = state.clueIds.length >= 8 ? "شديد" : state.clueIds.length >= 4 ? "مرتفع" : "يتصاعد";
+  el("soundLabel").textContent = state.soundOn ? "الصوت: يعمل" : "الصوت: متوقف";
+}
+
+function renderScenes(){
+  const box = el("typebox");
+  const scene = game.scenes[state.sceneIndex % game.scenes.length];
+  typeText(box, scene.text, 14);
+  el("caseState").textContent = scene.title;
+}
+
+function nextScene(){
+  state.sceneIndex++;
+  const scene = game.scenes[state.sceneIndex % game.scenes.length];
+  el("currentPlace").textContent = scene.title;
+  renderScenes();
+  addNote("انتقال", scene.title);
+  showFlash();
+  saveGame();
+}
+
+function quickCase(){
+  const txt = `
+الضحية: سالم الفجر
+المكان: فندق الغروب
+وقت الجريمة التقريبي: أثناء انقطاع المراقبة
+اللغز الأساسي: كيف قُتل رجل في غرفة مغلقة من الداخل؟
+الاحتمال الأقوى: أحدهم استغل انقطاع الكاميرات، أو رتّب لتظهر الجريمة كأنها أكثر بساطة مما هي عليه.
+  `.trim();
+  el("sceneBox").innerHTML = `<p>${txt.replace(/\n/g,"<br>")}</p>`;
+  addNote("ملخص القضية", "تم فتح الملخص المختصر.");
+}
+
+function renderLocations(){
+  const wrap = el("locations");
+  wrap.innerHTML = "";
+  game.locations.forEach(loc => {
+    const btn = document.createElement("button");
+    btn.className = "location-btn";
+    btn.innerHTML = `<b>${loc.name}</b><small>${loc.desc}</small>`;
+    btn.onclick = () => visitLocation(loc);
+    wrap.appendChild(btn);
+  });
+}
+
+function visitLocation(loc){
+  state.currentLocation = loc.id;
+  el("currentPlace").textContent = loc.name;
+  el("sceneBox").innerHTML = `
+    <p><b>${loc.name}</b></p>
+    <p>${loc.desc}</p>
+    <p class="small-note">${loc.clue}</p>
+    <p class="small-note">تفقد المكان بعناية. بعض الأدلة لا تظهر إلا بعد العودة مرة ثانية أو بعد استجواب مشتبه معين.</p>
+  `;
+  addClue(loc);
+  addNote("زيارة موقع", loc.name);
+  showFlash();
+  saveGame();
+}
+
+function addClue(loc){
+  const idMap = {
+    "room":"c1","reception":"c4","cctv":"c5","roof":"c6","service":"c8","garage":"c11","suite":"c2","manager":"c9"
+  };
+  const clueId = idMap[loc.id];
+  if(clueId && !state.clueIds.includes(clueId)){
+    state.clueIds.push(clueId);
+    state.openedEvidence[clueId] = true;
+    renderClues();
+    addNote("دليل جديد", game.clues.find(c=>c.id===clueId).title, "clue");
+  }
+  renderTop();
+}
+
+function renderSuspects(){
+  const list = el("suspects");
+  list.innerHTML = "";
+  game.suspects.forEach(s => {
+    const btn = document.createElement("button");
+    btn.className = "suspect-btn";
+    btn.innerHTML = `<b>${s.name}</b> <span class="badge">${s.role}</span><small>${s.tone}</small>`;
+    btn.onclick = () => openSuspect(s.id);
+    list.appendChild(btn);
+  });
+}
+
+function openSuspect(id){
+  const s = game.suspects.find(x=>x.id===id);
+  state.selectedSuspect = id;
+  const evidenceBonus = state.clueIds.length >= 4 ? `<span class="good-badge badge">يبدأ بالحديث أكثر</span>` : "";
+  el("suspectBox").innerHTML = `
+    <p><b>${s.name}</b> <span class="badge">${s.role}</span> ${evidenceBonus}</p>
+    <p><b>الطبع:</b> ${s.tone}</p>
+    <p><b>الدافع المحتمل:</b> ${s.motive}</p>
+    <p><b>السر:</b> ${s.secret}</p>
+    <p><b>القراءة الحالية:</b> ${s.truth}</p>
+    <div class="footer-actions">
+      <button class="primary" onclick="interrogate('${s.id}')">استجواب</button>
+      <button onclick="markSuspicious('${s.id}')">وضع علامة</button>
+    </div>
+  `;
+  addNote("فتح ملف", s.name);
+  showTab("suspects");
+  saveGame();
+}
+
+function markSuspicious(id){
+  const s = game.suspects.find(x=>x.id===id);
+  addNote("اشتباه", `تم وضع علامة على ${s.name}.`);
+  el("suspectBox").innerHTML += `<p class="small-note">تم حفظ الاشتباه على ${s.name} في السجل.</p>`;
+}
+
+function interrogate(id){
+  const s = game.suspects.find(x=>x.id===id);
+  const unlocked = state.clueIds.length >= 3;
+  const list = s.questions.map((q,i) => `
+    <div class="deduction-item" onclick="answerQuestion('${s.id}', ${i})">
+      <b>${q.q}</b>
+      <div class="mini">${unlocked ? "اختر سؤالًا للرد المباشر." : "اجمع أدلة أكثر لتفتح عمق الاستجواب."}</div>
+    </div>
+  `).join("");
+  el("suspectBox").innerHTML = `
+    <p><b>استجواب ${s.name}</b> <span class="badge">${s.role}</span></p>
+    <div class="deduction-grid">${list}</div>
+  `;
+}
+
+function answerQuestion(id, idx){
+  const s = game.suspects.find(x=>x.id===id);
+  const q = s.questions[idx];
+  el("suspectBox").innerHTML = `
+    <p><b>${s.name}</b> يجيب:</p>
+    <p>«${q.a}»</p>
+    <p class="small-note">${q.hint}</p>
+    <div class="footer-actions">
+      <button class="primary" onclick="interrogate('${s.id}')">سؤال آخر</button>
+      <button onclick="openSuspect('${s.id}')">رجوع للملف</button>
+    </div>
+  `;
+  addNote("استجواب", `${s.name}: ${q.q}`);
+  renderTop();
+  showFlash();
+}
+
+function renderClues(){
+  const list = el("clues");
+  list.innerHTML = "";
+  const ids = state.clueIds.length ? state.clueIds : ["c5","c1"];
+  ids.forEach(id => {
+    const c = game.clues.find(x=>x.id===id);
+    if(!c) return;
+    const btn = document.createElement("button");
+    btn.className = "clue-btn";
+    btn.innerHTML = `<b>${c.title}</b><small>${c.short}</small>`;
+    btn.onclick = () => openClue(id);
+    list.appendChild(btn);
+  });
+}
+
+function openClue(id){
+  const c = game.clues.find(x=>x.id===id);
+  state.selectedClue = id;
+  el("clueBox").innerHTML = `
+    <p><b>${c.title}</b></p>
+    <p>${c.long}</p>
+    <p class="small-note">بعض الأدلة تحمل أكثر من معنى. لا تتسرع في تفسيرها.</p>
+  `;
+  addNote("فحص دليل", c.title, "clue");
+  showTab("clues");
+  saveGame();
+}
+
+function renderDeductions(){
+  const wrap = el("deductions");
+  wrap.innerHTML = "";
+  game.deductions.forEach(d => {
+    const item = document.createElement("div");
+    item.className = "deduction-item" + (state.deductionsChoice===d.id ? " active" : "");
+    item.innerHTML = `<b>${d.title}</b><div class="mini">${d.text}</div>`;
+    item.onclick = () => chooseDeduction(d.id);
+    wrap.appendChild(item);
+  });
+}
+
+function chooseDeduction(id){
+  state.deductionsChoice = id;
+  saveGame();
+  renderDeductions();
+  const d = game.deductions.find(x=>x.id===id);
+  el("sceneBox").innerHTML = `<p><b>تم اختيار استنتاج:</b></p><p>${d.text}</p><p class="small-note">بعد اختيارك، يمكن إنهاء التحقيق لرؤية النهاية.</p>`;
+  addNote("استنتاج", d.title);
+}
+
+function ending(){
+  if(!state.deductionsChoice){
+    el("sceneBox").innerHTML = `<p><b>لم تُحدّد استنتاجك بعد.</b></p><p>اجمع الأدلة أو اختر فرضية قبل إنهاء التحقيق.</p>`;
+    return;
+  }
+  const d = game.deductions.find(x=>x.id===state.deductionsChoice);
+  state.caseSolved = true;
+  saveGame();
+  const body = el("endingBody");
+  body.innerHTML = `
+    <h2>انتهى التحقيق... ظاهريًا</h2>
+    <p class="big">قررتَ أن <b>${d.title}</b>. أُغلقت القضية، وصدر التقرير النهائي، لكن شيئًا واحدًا لم يهدأ: الدليل الذي ظهر متأخرًا بعد الإغلاق.</p>
+    <p class="big">رسالة وصلت بعد منتصف الليل: "كنت قريبًا... لكنك لم ترَ من حرّك الخيوط."</p>
+    <p class="final">هل قبضت على المتهم الصحيح... أم كنت فقط تتبع المسرح الذي صممه شخص آخر؟</p>
+    <div class="footer-actions" style="justify-content:center;margin-top:16px">
+      <button class="primary" onclick="restartGame()">إعادة التحقيق</button>
+      <button onclick="closeEnding()">البقاء في النهاية المفتوحة</button>
+    </div>
+  `;
+  el("endingBackdrop").classList.add("show");
+  showFlash();
+}
+
+function closeEnding(){
+  el("endingBackdrop").classList.remove("show");
+  addNote("نهاية مفتوحة", "بقيت الحقيقة خارج الشاشة.");
+}
+
+function restartGame(){
+  localStorage.removeItem("gh417_state");
+  location.reload();
+}
+
+function showTab(tab){
+  state.currentTab = tab;
+  ["scene","suspects","clues","deduction"].forEach(t => {
+    el("tab"+capitalize(t)).classList.toggle("active", t===tab);
+  });
+  el("scenePanel").classList.toggle("hidden", tab!=="scene");
+  el("suspectPanel").classList.toggle("hidden", tab!=="suspects");
+  el("cluesPanel").classList.toggle("hidden", tab!=="clues");
+  el("deductionPanel").classList.toggle("hidden", tab!=="deduction");
+  if(tab==="deduction") renderDeductions();
+}
+
+function capitalize(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+function openModal(title, html){
+  el("modalTitle").textContent = title;
+  el("modalBody").innerHTML = html;
+  el("modalBackdrop").classList.add("show");
+}
+function closeModal(){ el("modalBackdrop").classList.remove("show"); }
+
+function openNotebook(){
+  const notesHtml = state.notes.length ? state.notes.map(n => `
+    <div class="log-entry">
+      <b>${n.title}</b> <span class="badge">${n.kind==="clue"?"دليل":"ملاحظة"}</span>
+      <div>${n.text}</div>
+      <div class="mini">${n.time}</div>
+    </div>
+  `).join("") : `<p class="small-note">لا توجد ملاحظات بعد.</p>`;
+  const suspectStatus = game.suspects.map(s => `
+    <div class="log-entry">
+      <b>${s.name}</b> <span class="badge">${s.role}</span>
+      <div class="mini">${s.motive}</div>
+    </div>
+  `).join("");
+  openModal("دفتر التحقيق", `
+    <div class="two">
+      <div>
+        <h4>الملاحظات</h4>
+        <div class="log">${notesHtml}</div>
+      </div>
+      <div>
+        <h4>سجل المشتبه بهم</h4>
+        <div class="log">${suspectStatus}</div>
+      </div>
+    </div>
+  `);
+}
+
+function openTimeline(){
+  const items = [
+    "22:00 — وصول الضحية إلى الفندق.",
+    "22:10 — مكالمة قصيرة غير مسجلة.",
+    "22:17 — توقف الكاميرات 17 دقيقة.",
+    "22:18 — حركة في الممر الجانبي.",
+    "22:40 — العثور على الجثة.",
+    "بعدها — بدء سلسلة الكذب."
+  ];
+  openModal("الخط الزمني", `
+    <div class="log">
+      ${items.map(i => `<div class="log-entry">${i}</div>`).join("")}
+    </div>
+    <p class="small-note">كل دقيقة هنا قد تحمل معنى مختلفًا.</p>
+  `);
+}
+
+function toggleSound(){
+  state.soundOn = !state.soundOn;
+  renderTop();
+  saveGame();
+  if(state.soundOn){
+    tone(220, .04, 0.04);
+    setTimeout(()=>tone(330, .03, 0.05), 80);
+  }
+}
+
+function tone(freq, duration, gain=0.03){
+  if(!state.soundOn) return;
+  try{
+    const ctx = tone.ctx || (tone.ctx = new (window.AudioContext || window.webkitAudioContext)());
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sine";
+    o.frequency.value = freq;
+    g.gain.value = gain;
+    o.connect(g); g.connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + duration);
+  }catch(e){}
+}
+
+function renderAll(){
+  renderTop();
+  renderScenes();
+  renderLocations();
+  renderSuspects();
+  renderClues();
+  showTab(state.currentTab);
+  if(state.deductionsChoice) renderDeductions();
+  const first = game.scenes[state.sceneIndex % game.scenes.length];
+  el("currentPlace").textContent = first.title;
+  if(state.notes.length) el("latestNote").textContent = state.notes[0].title;
+  if(state.caseSolved) setTimeout(()=>ending(), 600);
+}
+
+function boot(){
+  loadGame();
+  renderAll();
+  const intro = "تحقيق في جريمة قتل داخل غرفة مغلقة. اجمع الأدلة، استجوب المشتبه بهم، ثم اختر فرضيتك النهائية. النهاية لن تغلق الحقيقة بالكامل.";
+  typeText(el("typebox"), intro, 14);
+  if(!state.notes.length){
+    addNote("بداية القضية", "تم استلام ملف الغرفة 417.");
+  }
+  setTimeout(()=>tone(180,.05,.02), 600);
+}
+window.nextScene = nextScene;
+window.quickCase = quickCase;
+window.showTab = showTab;
+window.openNotebook = openNotebook;
+window.openTimeline = openTimeline;
+window.closeModal = closeModal;
+window.visitLocation = visitLocation;
+window.openSuspect = openSuspect;
+window.interrogate = interrogate;
+window.answerQuestion = answerQuestion;
+window.openClue = openClue;
+window.chooseDeduction = chooseDeduction;
+window.ending = ending;
+window.restartGame = restartGame;
+window.closeEnding = closeEnding;
+window.toggleSound = toggleSound;
+window.markSuspicious = markSuspicious;
+document.addEventListener("DOMContentLoaded", boot);
+</script>
+</body>
+</html>
